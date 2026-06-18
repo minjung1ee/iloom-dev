@@ -1,0 +1,529 @@
+@use "../../App.scss" as g;
+@use '../../variables.scss' as v;
+
+.member-wrap {
+    text-align: center;
+    width: 600px;
+    margin: 0 auto;
+    padding: 90px 0 130px;
+
+    .inner {
+        text-align: left;
+    }
+
+    h2 {
+        margin-bottom: 38px;
+        color: #222;
+        font-size: 28px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    form {
+        display: grid;
+        gap: 0;
+    }
+
+    p {
+        text-align: left;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 18px 0 10px;
+        color: var(--main);
+    }
+
+    input:not([type="submit"]) {
+        display: block;
+        width: 100%;
+        height: 50px;
+        line-height: 50px;
+        margin-bottom: 18px;
+        border: 1px solid #808080;
+        padding: 0 16px;
+        color: #222;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &::placeholder {
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        &:focus {
+            border-color: #303030;
+            box-shadow: 0 0 0 2px rgba(48, 48, 48, 0.08);
+        }
+
+        &.success {
+            border: 1.5px solid #2ecc71;
+        }
+
+        &.error {
+            border-color: #e74c3c;
+            margin-bottom: 6px;
+        }
+    }
+
+    .member-error-text {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 14px;
+        color: #e74c3c;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+
+        img {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+    }
+
+    input[type="submit"],
+    button {
+        display: block;
+        width: 100%;
+        height: 52px;
+        line-height: 52px;
+        background: #303030;
+        border: none;
+        color: #fff;
+        margin-top: 18px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: #111;
+        }
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        line-height: 50px;
+    }
+
+}
+
+.login-wrap {
+    padding: 150px 0;
+
+    h1 {
+        text-align: center;
+        margin-bottom: 60px;
+        font-size: 28px;
+    }
+
+    .inner {
+        display: flex;
+        position: relative;
+        gap: 100px;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: #e5e5e5;
+            transform: translateX(-50%);
+        }
+    }
+
+    .login-left,
+    .login-right {
+        flex: 1;
+
+        .pass {
+            text-align: center;
+            text-decoration: underline;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .web-login-wrap {
+            position: relagx;
+            @include g.myFlex($gap: null, $jc: center);
+
+            .web-login {
+                border: none;
+                background: none;
+
+            }
+        }
+
+        form {
+            p {
+                font-size: 14px;
+                line-height: 1.4;
+                margin: 0 0 6px;
+            }
+
+            input:not([type="checkbox"]):not([type="radio"]) {
+                box-sizing: border-box;
+                width: 100%;
+                height: 45px;
+                padding: 0 12px;
+                margin-bottom: 15px;
+                border: 1px solid #808080;
+                outline: none;
+                transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+                &:focus {
+                    border-color: #303030;
+                    box-shadow: 0 0 0 2px rgba(48, 48, 48, 0.08);
+                }
+            }
+
+            label {
+                @include g.myFlex($gap: 6px, $jc: null);
+                font-size: 14px;
+                min-height: 22px;
+                margin: 0 0 14px;
+
+            }
+
+            label+p {
+                margin: 0 0 22px;
+                line-height: 1.45;
+            }
+
+            .phone+p,
+            .order+p {
+                min-height: 56px;
+                margin: 0 0 22px;
+                line-height: 1.45;
+            }
+
+            input[type="checkbox"],
+            input[type="radio"] {
+                appearance: none;
+                width: 16px;
+                height: 16px;
+                flex: 0 0 16px;
+                margin: 0;
+                padding: 0;
+                border: 1px solid #b8b8b8;
+                background: #fff;
+                cursor: pointer;
+                transition: background-color 0.2s ease, border-color 0.2s ease;
+
+                &:focus {
+                    outline: none;
+                    box-shadow: none;
+                }
+
+                &:checked {
+                    border-color: #303030;
+                    background-color: #303030;
+                }
+            }
+
+            input[type="checkbox"] {
+                border-radius: 2px;
+
+                &:checked {
+                    background-image: url("data:image/svg+xml,%3Csvg width='12' height='9' viewBox='0 0 12 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4.2L4.3 7.5L11 1' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    background-size: 11px 8px;
+                }
+            }
+
+            input[type="radio"] {
+                border-radius: 50%;
+
+                &:checked {
+                    background-image: radial-gradient(circle, #fff 0 35%, transparent 39%);
+                }
+            }
+
+            .phone {
+                display: flex;
+                gap: 10px;
+
+                input {
+                    flex: 1;
+                    height: 45px;
+                    margin-bottom: 15px;
+                }
+
+                button {
+                    width: 120px;
+                    height: 45px;
+                    background: #fff;
+                    color: #000;
+                    border: 1px solid;
+                }
+            }
+
+            button {
+                box-sizing: border-box;
+                width: 100%;
+                height: 45px;
+                background: #333;
+                border: none;
+                color: #fff;
+                margin-bottom: 14px;
+                cursor: pointer;
+            }
+
+            .login-under {
+                @include g.myFlex($gap: 10px, $jc: null);
+
+                .new-member {
+                    text-align: center;
+                    display: block;
+                    padding: 10px 30px;
+                    border: 1px solid;
+                    flex: 1;
+                    font-size: 14px;
+                }
+
+                .search-id-pass {
+                    text-align: center;
+                    display: block;
+                    padding: 10px 30px;
+                    border: 1px solid;
+                    flex: 1;
+                    margin-top: 10px;
+                }
+            }
+
+            .radio-wrap {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                min-height: 20px;
+                margin: 0 0 6px;
+
+                label {
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    min-height: auto;
+                    margin: 0;
+                }
+
+            }
+        }
+
+        /* 간편 로그인 */
+        >p {
+            margin: 30px 0 10px;
+            font-size: 14px;
+        }
+
+        button[type="button"] {
+            width: 45px;
+            height: 45px;
+            margin-right: 10px;
+            cursor: pointer;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+        }
+    }
+}
+
+
+.order-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 40px;
+    width: 500px;
+    z-index: 1000;
+
+    .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 20px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .order-info-grid {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 10px 0;
+
+        span:nth-child(odd) {
+            color: var(--sub);
+            font-size: 14px;
+        }
+
+        .status {
+            font-weight: 600;
+            color: var(--main);
+        }
+    }
+
+    .order-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f5f5f5;
+
+        img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .order-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 14px;
+            margin-left: 10px;
+
+            .item-name {
+                font-weight: 500;
+            }
+
+            .item-price {
+                color: #CA1230;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+    }
+}
+
+.find-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate((-50%, -50%));
+    background: #fff;
+    padding: 40px;
+    width: 460px;
+    z-index: 1000;
+
+    .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    h2 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 24px;
+    }
+
+    .find-tab {
+        display: flex;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 24px;
+
+        button {
+            flex: 1;
+            padding: 12px 0;
+            background: none;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            color: #aaa;
+
+            &.active {
+                color: var(--main);
+                font-weight: 600;
+                border-bottom: 1.5px solid var(--main);
+            }
+        }
+    }
+
+    .find-id,
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #808080;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &:focus {
+                border-color: #303030;
+                box-shadow: 0 0 0 2px rgba(48, 48, 48, 0.08);
+            }
+        }
+
+        .found-email {
+            padding: 12px;
+            background: #f5f5f5;
+            font-size: 14px;
+            color: var(--main);
+
+            strong {
+                color: var(--main);
+            }
+        }
+
+        button[type="submit"] {
+            padding: 14px;
+            background: var(--main);
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+
+            &:hover {
+                background: #444;
+            }
+        }
+    }
+}

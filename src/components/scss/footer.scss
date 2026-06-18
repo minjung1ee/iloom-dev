@@ -1,0 +1,236 @@
+footer {
+    background: #fff;
+
+    .footer-inner {
+        width: 100%;
+        display: flex;
+    }
+
+    .footer-left {
+        width: 32%;
+        padding: 72px 0 60px 80px;
+        flex-shrink: 0;
+        border-top: 0.5px solid #222;
+    }
+
+    .footer-center {
+        width: 40%;
+        padding: 72px 80px 60px;
+        border-top: 0.5px solid #222;
+        border-left: 0.5px solid #222;
+        flex-shrink: 0;
+    }
+
+    .footer-right {
+        flex: 1;
+        padding: 72px 80px 60px 0;
+        border-top: 0.5px solid #222;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+
+    .footer-logo img {
+        display: block;
+        width: 160px;
+    }
+
+    .footer-slogan {
+        margin-top: 32px;
+        font-size: 15px;
+        color: #555;
+        line-height: 1.75;
+    }
+
+    .footer-sns {
+        display: flex;
+        gap: 10px;
+        margin-top: 32px;
+
+        img {
+            width: 40px;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    .footer-company {
+        p {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.9;
+        }
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 20px;
+        padding-top: 28px;
+
+        a {
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+                color: #CA1230;
+            }
+        }
+    }
+
+    .footer-copy {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #bbb;
+    }
+
+
+    .footer-certifications {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            opacity: 0.8;
+        }
+    }
+
+    .footer-inquiry-links {
+        margin-top: 24px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        span {
+            color: #ddd;
+            font-size: 12px;
+        }
+
+        a {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+
+            &:hover {
+                color: #CA1230;
+            }
+        }
+    }
+
+    .footer-customer {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-top: 22px;
+
+        &-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        &-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #111;
+            letter-spacing: -0.02em;
+        }
+    }
+
+    .footer-hours {
+        margin-top: 14px;
+        text-align: right;
+
+        p {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.8;
+        }
+    }
+}
+
+
+@media (max-width: 1024px) {
+    footer {
+        .footer-left {
+            padding: 56px 0 44px 40px;
+        }
+
+        .footer-center {
+            padding: 56px 40px 44px;
+        }
+
+        .footer-right {
+            padding: 56px 40px 44px 0;
+        }
+
+        .footer-logo img {
+            width: 100px;
+        }
+
+        .footer-customer-number {
+            font-size: 22px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        .footer-inner {
+            flex-direction: column;
+        }
+
+        .footer-left {
+            width: 100%;
+            padding: 40px 20px 32px;
+            box-sizing: border-box;
+        }
+
+        .footer-center {
+            width: 100%;
+            padding: 28px 20px;
+            border-left: none;
+            border-top: 0.5px solid #222;
+            box-sizing: border-box;
+        }
+
+        .footer-right {
+            width: 100%;
+            padding: 28px 20px 48px;
+            align-items: flex-start;
+            border-top: 0.5px solid #e5e5e5;
+            box-sizing: border-box;
+        }
+
+        .footer-certifications {
+            flex-wrap: wrap;
+        }
+
+        .footer-inquiry-links {
+            text-align: left;
+        }
+
+        .footer-customer {
+            &-number {
+                font-size: 24px;
+            }
+        }
+
+        .footer-hours {
+            text-align: left;
+        }
+    }
+}
