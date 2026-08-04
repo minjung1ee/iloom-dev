@@ -1,0 +1,10 @@
+[build]
+  functions = "netlify/functions"
+
+[functions]
+  included_files = ["src/data/productData.js"]
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
