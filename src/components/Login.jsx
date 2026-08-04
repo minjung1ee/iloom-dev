@@ -7,6 +7,9 @@ import { getOrderByOrderId, getOrderByPhone } from '../firebase/orderService';
 import { findEmailByNameAndPhone } from '../firebase/userService';
 import { Helmet } from 'react-helmet-async';
 
+const DEMO_EMAIL = 'demo@iloom-portfolio.com';
+const DEMO_PASSWORD = 'demo1234!';
+
 const Login = () => {
 
   const [email, setEmail] = useState(() => localStorage.getItem('savedEmail') || "");
@@ -43,7 +46,7 @@ const Login = () => {
       } else {
         setFindError('일치하는 회원 정보가 없습니다.')
       }
-    } catch (err) {
+    } catch {
       setFindError('오류가 발생했습니다.')
     }
   }
@@ -70,7 +73,7 @@ const Login = () => {
           navigate(`/order/guest/${encodeURIComponent(orderNumber)}`)
         }
       }
-    } catch (err) {
+    } catch {
       setOrderError('조회 중 오류가 발생했습니다.')
     }
   }
@@ -111,7 +114,7 @@ const Login = () => {
     try {
       await sendPasswordResetEmail(auth, resetEmail)
       setResetMsg('비밀번호 재설정 이메일을 전송했습니다.')
-    } catch (err) {
+    } catch {
       setResetError('등록되지 않은 이메일입니다.')
     }
   }
@@ -127,12 +130,28 @@ const Login = () => {
         <div className="login-left">
           <h2>회원 로그인</h2>
           <form onSubmit={handleSubmit}>
-            <p>아이디(이메일)</p>
+            <div className="login-field-label">
+              <p>아이디(이메일)</p>
+              <button
+                type="button"
+                className="demo-credential"
+                onClick={() => setEmail(DEMO_EMAIL)}
+                aria-label="데모 계정 이메일 입력"
+              >데모 계정: {DEMO_EMAIL}</button>
+            </div>
             <input type="email" placeholder='ID 또는 이메일'
               value={email} onChange={(e) => setEmail(e.target.value)} />
-            <p>비밀번호</p>
+            <div className="login-field-label">
+              <p>비밀번호</p>
+              <button
+                type="button"
+                className="demo-credential"
+                onClick={() => setPass(DEMO_PASSWORD)}
+                aria-label="데모 계정 비밀번호 입력"
+              >데모 계정: {DEMO_PASSWORD}</button>
+            </div>
             <input type="password" placeholder='비밀번호'
-              onChange={(e) => setPass(e.target.value)} />
+              value={pass} onChange={(e) => setPass(e.target.value)} />
             <label>
               <input type="checkbox" checked={saveId} onChange={(e) => {
                 setSaveId(e.target.checked)
