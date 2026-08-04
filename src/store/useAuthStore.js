@@ -139,7 +139,10 @@ export const useAuthStore = create((set, get) => ({
             const { useProductStore } = await import('./useProductStore');
             await useProductStore.getState().fetchOrderList({ uid: u.uid });
             await useProductStore.getState().fetchCartItems({ uid: u.uid });
-            toast(`${u.displayName}님, 로그인 성공!`);
+            const loginName = u.email === 'demo@iloom-portfolio.com'
+                ? '데모 사용자'
+                : userInfo?.name || u.displayName || u.email;
+            toast(`${loginName}님, 로그인 성공!`);
             return true;
         } catch (err) {
             const loginErrorMessage = {
